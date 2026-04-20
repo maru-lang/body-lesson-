@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Body Health & Wellness</title>
+    <style>
+        :root {
+            --primary: #4A7c59; 
+            --secondary: #8fc0a9;
+            --accent: #c8d5b9;
+            --light: #fafafa;
+            --dark: #333333;
+            --error: #e07a5f;
+            --success: #3d405b;
+            --bg-gradient: linear-gradient(135deg, #f4f1de 0%, #e0e1dd 100%);
+            --card-shadow: 0 8px 30px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 2.5rem; color: var(--primary); margin-bottom: 10px; }
+        h2 { font-size: 1.8rem; border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 20px; color: var(--primary); }
+        h3 { color: var(--success); margin: 15px 0 10px 0; }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--light);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Vocabulary Section */
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: var(--light); padding: 20px; border-radius: 10px; border-left: 5px solid var(--primary); }
+        .card ul { margin-left: 20px; margin-top: 10px; }
+        .arabic-trans { color: var(--secondary); font-size: 1rem; font-weight: normal; margin-left: 5px; }
+
+        /* Mistakes Section */
+        .mistake-box { background: #fdf5f5; border-left: 5px solid var(--error); padding: 15px; margin-bottom: 15px; border-radius: 8px;}
+        .wrong { color: var(--error); font-weight: bold; text-decoration: line-through; }
+        .right { color: var(--primary); font-weight: bold; }
+
+        /* Dialogues */
+        .dialogue { background: #f0f7f4; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .dialogue p { margin-bottom: 8px; }
+        .speaker { font-weight: bold; color: var(--primary); }
+
+        /* Exercises */
+        .exercise-section { padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .ex-blue { background: #e8f4f8; border-left: 5px solid #5ab0c6; }
+        .ex-green { background: #eef7f0; border-left: 5px solid var(--primary); }
+        .ex-yellow { background: #fffcf0; border-left: 5px solid #e9c46a; }
+        .ex-purple { background: #f4ebf8; border-left: 5px solid #a569bd; } /* New color for Open-Ended Questions */
+        
+        input[type="text"], select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin: 0 5px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus, select:focus { outline: none; border-color: var(--primary); }
+        .btn {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 20px; border-radius: 5px; cursor: pointer;
+            font-size: 1rem; margin-top: 15px; margin-right: 10px; transition: 0.3s;
+        }
+        .btn:hover { background: var(--success); }
+        .btn-secondary { background: #6c757d; }
+        .btn-secondary:hover { background: #495057; }
+        .feedback { font-weight: bold; margin-left: 10px; }
+        .clue { color: #888; font-size: 0.85rem; font-style: italic; }
+
+        /* Practice / Visual Prompts With Images */
+        .visual-prompts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; margin-bottom: 20px; }
+        
+        .visual-card {
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--accent);
+        }
+        
+        /* New CSS for Cartoon SVGs */
+        .svg-container {
+            width: 100%;
+            height: 200px;
+            background: #eef2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .visual-card-content {
+            padding: 20px;
+            text-align: center;
+        }
+        .visual-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        .visual-card .pattern {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            color: var(--dark);
+            border: 2px dashed var(--secondary);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .qa-box { margin-bottom: 20px; }
+        .hidden-answer { display: none; background: #eef7f0; padding: 15px; border-radius: 5px; margin-top: 10px; border-left: 3px solid var(--primary); font-size: 0.95rem; line-height: 1.5; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tabs { flex-direction: column; }
+            .tab-btn { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Daily Body Health & Wellness</h1>
+        <p>Mastering natural English conversations about how you feel.</p>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="openTab('vocab', this)">1. Vocabulary</button>
+            <button type="button" class="tab-btn" onclick="openTab('expressions', this)">2. Expressions</button>
+            <button type="button" class="tab-btn" onclick="openTab('dialogues', this)">3. Dialogues</button>
+            <button type="button" class="tab-btn" onclick="openTab('mistakes', this)">4. Mistakes</button>
+            <button type="button" class="tab-btn" onclick="openTab('exercises', this)">5. Exercises</button>
+            <button type="button" class="tab-btn" onclick="openTab('practice', this)">6. Image Practice</button>
+        </div>
+
+        <div id="vocab" class="tab-content" style="display: block;">
+            <h2>Key Terms</h2>
+            
+            <h3>Category 1: Physical Sensations</h3>
+            <div class="vocab-grid">
+                <div class="card">
+                    <h4>1. Exhausted <span class="arabic-trans">(مُرهَق / تعبان جداً)</span></h4>
+                    <p><strong>Definition:</strong> Extremely tired; having no energy left.</p>
+                    <ul>
+                        <li>After a 10-hour shift, I feel completely exhausted.</li>
+                        <li>She was too exhausted to cook dinner.</li>
+                        <li>You look exhausted; you need to rest.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>2. Ache <span class="arabic-trans">(ألم / وجع)</span></h4>
+                    <p><strong>Definition:</strong> A continuous, dull pain in a part of the body.</p>
+                    <ul>
+                        <li>I have a terrible backache from sitting all day.</li>
+                        <li>My muscles ache after working out.</li>
+                        <li>He took medicine for his headache.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>3. Heavy <span class="arabic-trans">(ثقيل / نعسان)</span></h4>
+                    <p><strong>Definition:</strong> (Contextual) Feeling sleepy or difficult to keep awake, especially the eyes.</p>
+                    <ul>
+                        <li>My eyes feel heavy after staring at the screen.</li>
+                        <li>Her eyelids grew heavy as she read the book.</li>
+                        <li>I didn't sleep well, and my head feels heavy.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Category 2: Wellness Habits</h3>
+            <div class="vocab-grid">
+                <div class="card">
+                    <h4>4. Hydrate <span class="arabic-trans">(يُرطّب / يشرب الماء)</span></h4>
+                    <p><strong>Definition:</strong> To absorb water to keep the body functioning properly.</p>
+                    <ul>
+                        <li>It is important to hydrate during the summer.</li>
+                        <li>I try to hydrate by drinking 8 glasses of water.</li>
+                        <li>Athletes need to hydrate before a big game.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>5. Posture <span class="arabic-trans">(وضعية الجسم)</span></h4>
+                    <p><strong>Definition:</strong> The position in which someone holds their body.</p>
+                    <ul>
+                        <li>Good posture prevents back pain.</li>
+                        <li>He has bad posture from looking at his phone.</li>
+                        <li>Try to improve your posture when studying.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>6. Routine <span class="arabic-trans">(روتين / عادة يومية)</span></h4>
+                    <p><strong>Definition:</strong> A sequence of actions regularly followed.</p>
+                    <ul>
+                        <li>My morning routine includes stretching.</li>
+                        <li>Establishing a sleep routine helps you rest.</li>
+                        <li>She added walking to her daily routine.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="expressions" class="tab-content">
+            <h2>Expressions & Usage</h2>
+            <div class="vocab-grid">
+                <div class="card">
+                    <h4>1. "I feel a little..."</h4>
+                    <p><strong>Context:</strong> Used to soften a complaint about how you feel.</p>
+                    <ul><li>I feel a little tired today.</li><li>I feel a little sick after lunch.</li><li>I feel a little sleepy right now.</li></ul>
+                </div>
+                <div class="card">
+                    <h4>2. "My [body part] hurts."</h4>
+                    <p><strong>Context:</strong> Direct way to locate physical pain.</p>
+                    <ul><li>My lower back hurts.</li><li>My head hurts from the noise.</li><li>My stomach hurts after eating that.</li></ul>
+                </div>
+                <div class="card">
+                    <h4>3. "Did you sleep well?"</h4>
+                    <p><strong>Context:</strong> Common morning greeting to show care.</p>
+                    <ul><li>Good morning! Did you sleep well?</li><li>You look tired, did you sleep well?</li><li>Did you sleep well in the new bed?</li></ul>
+                </div>
+                <div class="card">
+                    <h4>4. "Take a break."</h4>
+                    <p><strong>Context:</strong> Advising someone to pause work to rest.</p>
+                    <ul><li>You've been studying for hours; take a break.</li><li>Let's take a break and get coffee.</li><li>I need to take a break from the screen.</li></ul>
+                </div>
+                <div class="card">
+                    <h4>5. "Stay healthy."</h4>
+                    <p><strong>Context:</strong> Expressing a goal or wishing someone well.</p>
+                    <ul><li>Eat your vegetables to stay healthy.</li><li>It's hard to stay healthy in winter.</li><li>Drink water and stay healthy!</li></ul>
+                </div>
+                <div class="card">
+                    <h4>6. "That sounds..." (easy/good)</h4>
+                    <p><strong>Context:</strong> Reacting to advice or a plan.</p>
+                    <ul><li>That sounds easy to do.</li><li>That sounds like a great idea.</li><li>That sounds difficult, but I will try.</li></ul>
+                </div>
+                <div class="card">
+                    <h4>7. "Don't forget to..."</h4>
+                    <p><strong>Context:</strong> Gently reminding someone of a healthy action.</p>
+                    <ul><li>Don't forget to drink water.</li><li>Don't forget to take your medicine.</li><li>Don't forget to stretch your legs.</li></ul>
+                </div>
+                <div class="card">
+                    <h4>8. "Take care of yourself."</h4>
+                    <p><strong>Context:</strong> A warm farewell expressing concern for well-being.</p>
+                    <ul><li>See you next week. Take care of yourself!</li><li>Take care of your body while working.</li><li>Goodbye, take care of yourself.</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="dialogues" class="tab-content">
+            <h2>Real-Life Dialogues</h2>
+            
+            <div class="dialogue">
+                <h3>1. The Office Morning</h3>
+                <p><span class="speaker">Alex:</span> Good morning, Sarah. Did you sleep well?</p>
+                <p><span class="speaker">Sarah:</span> Not really. I feel a little exhausted today.</p>
+                <p><span class="speaker">Alex:</span> Oh, that’s not good. What’s wrong?</p>
+                <p><span class="speaker">Sarah:</span> My head hurts, and my eyes feel very heavy.</p>
+                <p><span class="speaker">Alex:</span> You should take a break from your computer.</p>
+                <p><span class="speaker">Sarah:</span> That sounds like a good idea. I will try that.</p>
+            </div>
+
+            <div class="dialogue">
+                <h3>2. Advice at the Gym</h3>
+                <p><span class="speaker">Mark:</span> Hi David! How is your workout going?</p>
+                <p><span class="speaker">David:</span> It’s okay, but my lower back hurts a little.</p>
+                <p><span class="speaker">Mark:</span> Do you stretch before you lift weights?</p>
+                <p><span class="speaker">David:</span> No, I usually forget.</p>
+                <p><span class="speaker">Mark:</span> Don’t forget to stretch. It helps you stay healthy.</p>
+                <p><span class="speaker">David:</span> You are right. I will try stretching tomorrow.</p>
+            </div>
+
+            <div class="dialogue">
+                <h3>3. Studying Late</h3>
+                <p><span class="speaker">Emma:</span> I have been reading this book for three hours.</p>
+                <p><span class="speaker">John:</span> You look tired. You should take a rest.</p>
+                <p><span class="speaker">Emma:</span> I can't. I have an exam tomorrow.</p>
+                <p><span class="speaker">John:</span> But sleep is important for your brain. Don't forget to sleep.</p>
+                <p><span class="speaker">Emma:</span> That's true. I will stop in ten minutes.</p>
+                <p><span class="speaker">John:</span> Good. Take care of your body, Emma.</p>
+            </div>
+
+            <div class="dialogue">
+                <h3>4. Catching Up on Habits</h3>
+                <p><span class="speaker">Leo:</span> You look great, Mia! What is your secret?</p>
+                <p><span class="speaker">Mia:</span> Thank you! I try walking every day.</p>
+                <p><span class="speaker">Leo:</span> That sounds easy. Is that all?</p>
+                <p><span class="speaker">Mia:</span> I also drink a lot of water and eat vegetables.</p>
+                <p><span class="speaker">Leo:</span> I need to start doing that. I sit too much.</p>
+                <p><span class="speaker">Mia:</span> Just start small! Take care of your health.</p>
+            </div>
+        </div>
+
+        <div id="mistakes" class="tab-content">
+            <h2>Common Mistakes</h2>
+            
+            <div class="mistake-box">
+                <p><span class="wrong">Wrong:</span> My head is paining.</p>
+                <p><span class="right">Right:</span> My head hurts. / I have a headache.</p>
+                <p><strong>Explanation:</strong> In English, we usually use the verb "hurt" or the noun "ache" (headache, backache) rather than using "pain" as an active verb.</p>
+            </div>
+
+            <div class="mistake-box">
+                <p><span class="wrong">Wrong:</span> Give me some advices.</p>
+                <p><span class="right">Right:</span> Give me some advice.</p>
+                <p><strong>Explanation:</strong> "Advice" is an uncountable noun. It never takes an "s" at the end. If you need to count it, say "a piece of advice."</p>
+            </div>
+
+            <div class="mistake-box">
+                <p><span class="wrong">Wrong:</span> I have very tired.</p>
+                <p><span class="right">Right:</span> I am very tired. / I feel very tired.</p>
+                <p><strong>Explanation:</strong> We use the verb "to be" (am/is/are) or "feel" with adjectives like tired, hungry, or sleepy, not "have."</p>
+            </div>
+
+            <div class="mistake-box">
+                <p><span class="wrong">Wrong:</span> I will do a break.</p>
+                <p><span class="right">Right:</span> I will take a break.</p>
+                <p><strong>Explanation:</strong> In English, the standard collocation is "take a break" or "have a break," not "do."</p>
+            </div>
+
+            <div class="mistake-box">
+                <p><span class="wrong">Wrong:</span> I didn't slept well.</p>
+                <p><span class="right">Right:</span> I didn't sleep well.</p>
+                <p><strong>Explanation:</strong> After the auxiliary verb "did" or "didn't," the main verb must return to its base form (infinitive without 'to').</p>
+            </div>
+        </div>
+
+        <div id="exercises" class="tab-content">
+            <h2>Interactive Exercises</h2>
+
+            <div class="exercise-section ex-blue">
+                <h3>Exercise 1: Fill-in-the-Blank</h3>
+                <p>Fill in the correct words. Look at the starting letter for a clue.</p>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+                    <li style="margin-bottom: 10px;">I worked for 12 hours. I feel completely <input type="text" id="fb1" data-answer="exhausted"> <span class="clue">(Starts with: e)</span> <span id="res-fb1" class="feedback"></span></li>
+                    <li style="margin-bottom: 10px;">My back <input type="text" id="fb2" data-answer="hurts"> because I sat all day. <span class="clue">(Starts with: h)</span> <span id="res-fb2" class="feedback"></span></li>
+                    <li style="margin-bottom: 10px;">You look sleepy. <input type="text" id="fb3" data-answer="did"> you sleep well? <span class="clue">(Starts with: d)</span> <span id="res-fb3" class="feedback"></span></li>
+                    <li style="margin-bottom: 10px;">Don't forget to take a <input type="text" id="fb4" data-answer="break"> to rest your eyes. <span class="clue">(Starts with: b)</span> <span id="res-fb4" class="feedback"></span></li>
+                    <li style="margin-bottom: 10px;">I try to <input type="text" id="fb5" data-answer="hydrate"> by drinking water. <span class="clue">(Starts with: h)</span> <span id="res-fb5" class="feedback"></span></li>
+                    <li style="margin-bottom: 10px;">Eat fruits and vegetables to stay <input type="text" id="fb6" data-answer="healthy">. <span class="clue">(Starts with: h)</span> <span id="res-fb6" class="feedback"></span></li>
+                </ol>
+                <button type="button" class="btn" onclick="checkEx1()">Check Exercise</button>
+                <button type="button" class="btn btn-secondary" data-show-text="Show Corrections" data-hide-text="Hide Corrections" onclick="toggleAnswer('ans-ex1', this)">Show Corrections</button>
+                <div id="ans-ex1" class="hidden-answer"><strong>Answers:</strong> 1. exhausted | 2. hurts | 3. did | 4. break | 5. hydrate | 6. healthy</div>
+            </div>
+
+            <div class="exercise-section ex-green">
+                <h3>Exercise 2: Matching</h3>
+                <p>Select the correct definition for each term.</p>
+                <ul style="list-style:none; margin-top:10px;">
+                    <li style="margin-bottom: 10px;">
+                        <strong>Posture:</strong> 
+                        <select id="m1">
+                            <option value="">--Select--</option>
+                            <option value="wrong1">To absorb water.</option>
+                            <option value="correct">The position you hold your body in.</option>
+                            <option value="wrong2">A dull pain.</option>
+                        </select>
+                        <span id="res-m1" class="feedback"></span>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>Ache:</strong> 
+                        <select id="m2">
+                            <option value="">--Select--</option>
+                            <option value="wrong1">Extremely tired.</option>
+                            <option value="wrong2">To absorb water.</option>
+                            <option value="correct">A continuous, dull pain.</option>
+                        </select>
+                        <span id="res-m2" class="feedback"></span>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>Hydrate:</strong> 
+                        <select id="m3">
+                            <option value="">--Select--</option>
+                            <option value="correct">To absorb water to keep the body working.</option>
+                            <option value="wrong1">The position you hold your body in.</option>
+                            <option value="wrong2">A sequence of actions.</option>
+                        </select>
+                        <span id="res-m3" class="feedback"></span>
+                    </li>
+                </ul>
+                <button type="button" class="btn" onclick="checkEx2()">Check Exercise</button>
+                <button type="button" class="btn btn-secondary" data-show-text="Show Corrections" data-hide-text="Hide Corrections" onclick="toggleAnswer('ans-ex2', this)">Show Corrections</button>
+                <div id="ans-ex2" class="hidden-answer"><strong>Answers:</strong> Posture = The position you hold your body in. | Ache = A continuous, dull pain. | Hydrate = To absorb water.</div>
+            </div>
+
+            <div class="exercise-section ex-yellow">
+                <h3>Exercise 3: Paragraph Completion</h3>
+                <p>Read the paragraphs and fill in the missing words using the starting letter as a clue.</p>
+                
+                <p style="margin-top: 15px;"><strong>Paragraph A:</strong> Every morning, Sarah has the same <input type="text" id="p1" data-answer="routine"> <span class="clue">(Starts with: r)</span>. She wakes up, stretches to fix her <input type="text" id="p2" data-answer="posture"> <span class="clue">(Starts with: p)</span>, and drinks a glass of water to <input type="text" id="p3" data-answer="hydrate"> <span class="clue">(Starts with: h)</span>.</p>
+                
+                <p style="margin-top: 15px;"><strong>Paragraph B:</strong> Yesterday, Mark worked for 10 hours without stopping. Now, he feels completely <input type="text" id="p4" data-answer="exhausted"> <span class="clue">(Starts with: e)</span>. His eyes feel very <input type="text" id="p5" data-answer="heavy"> <span class="clue">(Starts with: h)</span>, and his lower back <input type="text" id="p6" data-answer="hurts"> <span class="clue">(Starts with: h)</span>. He needs to take a <input type="text" id="p7" data-answer="break"> <span class="clue">(Starts with: b)</span> immediately.</p>
+                
+                <button type="button" class="btn" onclick="checkEx3()">Check Exercise</button>
+                <button type="button" class="btn btn-secondary" data-show-text="Show Corrections" data-hide-text="Hide Corrections" onclick="toggleAnswer('ans-ex3', this)">Show Corrections</button>
+                <div id="ans-ex3" class="hidden-answer"><strong>Answers:</strong> 1. routine, 2. posture, 3. hydrate, 4. exhausted, 5. heavy, 6. hurts, 7. break.</div>
+            </div>
+
+            <div class="exercise-section ex-purple">
+                <h3>Exercise 4: Open-Ended Questions</h3>
+                <p style="margin-bottom: 20px;">Answer the following questions in complete sentences using the expressions you learned.</p>
+                
+                <div class="qa-box">
+                    <p><strong>1. What is your opinion about sitting at a desk all day?</strong></p>
+                    <textarea style="width:100%; height:50px; margin-top:5px; padding:5px; border-radius:5px; border:1px solid #ccc; font-family:inherit;"></textarea>
+                    <button type="button" class="btn" style="padding: 5px 10px; font-size:0.9rem;" data-show-text="Show Example Answer" data-hide-text="Hide Example Answer" onclick="toggleAnswer('a1', this)">Show Example Answer</button>
+                    <div id="a1" class="hidden-answer"><em>Example: "That's not healthy. You should take a break and move your body."</em></div>
+                </div>
+
+                <div class="qa-box">
+                    <p><strong>2. If someone says "My back hurts," what should you say?</strong></p>
+                    <textarea style="width:100%; height:50px; margin-top:5px; padding:5px; border-radius:5px; border:1px solid #ccc; font-family:inherit;"></textarea>
+                    <button type="button" class="btn" style="padding: 5px 10px; font-size:0.9rem;" data-show-text="Show Example Answer" data-hide-text="Hide Example Answer" onclick="toggleAnswer('a2', this)">Show Example Answer</button>
+                    <div id="a2" class="hidden-answer"><em>Example: "That's not good. Did you sleep well? You should take a rest."</em></div>
+                </div>
+
+                <div class="qa-box">
+                    <p><strong>3. What do you remind your friend to do before they exercise?</strong></p>
+                    <textarea style="width:100%; height:50px; margin-top:5px; padding:5px; border-radius:5px; border:1px solid #ccc; font-family:inherit;"></textarea>
+                    <button type="button" class="btn" style="padding: 5px 10px; font-size:0.9rem;" data-show-text="Show Example Answer" data-hide-text="Hide Example Answer" onclick="toggleAnswer('a3', this)">Show Example Answer</button>
+                    <div id="a3" class="hidden-answer"><em>Example: "Don't forget to drink water and hydrate."</em></div>
+                </div>
+
+                <div class="qa-box">
+                    <p><strong>4. How do you warmly say goodbye to a friend?</strong></p>
+                    <textarea style="width:100%; height:50px; margin-top:5px; padding:5px; border-radius:5px; border:1px solid #ccc; font-family:inherit;"></textarea>
+                    <button type="button" class="btn" style="padding: 5px 10px; font-size:0.9rem;" data-show-text="Show Example Answer" data-hide-text="Hide Example Answer" onclick="toggleAnswer('a4', this)">Show Example Answer</button>
+                    <div id="a4" class="hidden-answer"><em>Example: "See you tomorrow! Take care of your body and stay healthy."</em></div>
+                </div>
+
+                <div class="qa-box">
+                    <p><strong>5. What will you try to do tomorrow to stay healthy?</strong></p>
+                    <textarea style="width:100%; height:50px; margin-top:5px; padding:5px; border-radius:5px; border:1px solid #ccc; font-family:inherit;"></textarea>
+                    <button type="button" class="btn" style="padding: 5px 10px; font-size:0.9rem;" data-show-text="Show Example Answer" data-hide-text="Hide Example Answer" onclick="toggleAnswer('a5', this)">Show Example Answer</button>
+                    <div id="a5" class="hidden-answer"><em>Example: "I will try waking up early and I will try walking more."</em></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="practice" class="tab-content">
+            
+            <h2>Look & Describe</h2>
+            <p style="margin-bottom: 20px;">Look at the cartoon drawings below. Write 1 or 2 sentences describing what you see and what is happening. Use the clues to help you form your sentence!</p>
+            
+            <div class="visual-prompts">
+                <div class="visual-card">
+                    <div class="svg-container">
+                        <svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="20" y="120" width="160" height="20" fill="#8B5A2B" rx="5"/>
+                          <rect x="100" y="70" width="70" height="50" fill="#A9A9A9" rx="5"/>
+                          <rect x="90" y="115" width="90" height="5" fill="#808080" rx="2"/>
+                          <path d="M40 120 C 40 80, 100 80, 100 120" fill="#a569bd"/>
+                          <circle cx="70" cy="90" r="25" fill="#F5CBA7"/>
+                          <text x="30" y="50" font-family="Arial" font-size="20" font-weight="bold" fill="#555">Z</text>
+                          <text x="45" y="40" font-family="Arial" font-size="16" font-weight="bold" fill="#777">z</text>
+                          <text x="55" y="30" font-family="Arial" font-size="12" font-weight="bold" fill="#999">z</text>
+                        </svg>
+                    </div>
+
+                    <div class="visual-card-content">
+                        <h4>1. What do you see in this picture?</h4>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">Describe the situation and how she feels.</p>
+                        
+                        <textarea placeholder="Type your description here..." style="width:100%; height:60px; margin-bottom:10px; padding:8px; border-radius:5px; border:1px solid #ccc; font-family:inherit;"></textarea>
+                        
+                        <div class="pattern">
+                            <strong>Clue:</strong> "She is [action]. She feels a little [adjective] because..."
+                        </div>
+                        
+                        <button type="button" class="btn" style="width:100%; font-size:0.9rem; margin-top: 5px;" data-show-text="Show Example Answer" data-hide-text="Hide Example Answer" onclick="toggleAnswer('img-ans-1', this)">Show Example Answer</button>
+                        <div id="img-ans-1" class="hidden-answer" style="text-align: left;">
+                            <em>Example: "She is sleeping on her desk. She feels completely exhausted because she studied too much on her laptop."</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visual-card">
+                    <div class="svg-container">
+                        <svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M60 150 C 60 100, 140 100, 140 150" fill="#5ab0c6"/>
+                          <circle cx="100" cy="80" r="35" fill="#F5CBA7"/>
+                          <circle cx="65" cy="80" r="12" fill="#F5CBA7"/>
+                          <circle cx="135" cy="80" r="12" fill="#F5CBA7"/>
+                          <path d="M85 75 L95 80 L85 85" stroke="#333" stroke-width="2" fill="none"/>
+                          <path d="M115 75 L105 80 L115 85" stroke="#333" stroke-width="2" fill="none"/>
+                          <path d="M90 95 Q 100 90 110 95" stroke="#333" stroke-width="2" fill="none"/>
+                          <path d="M100 10 L85 30 L105 30 L90 50" stroke="#e07a5f" stroke-width="5" fill="none" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="visual-card-content">
+                        <h4>2. What is wrong with this man?</h4>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">Write about his problem and give advice.</p>
+
+                        <textarea placeholder="Type your description here..." style="width:100%; height:60px; margin-bottom:10px; padding:8px; border-radius:5px; border:1px solid #ccc; font-family:inherit;"></textarea>
+                        
+                        <div class="pattern">
+                            <strong>Clue:</strong> "His [body part] hurts. He should..."
+                        </div>
+                        
+                        <button type="button" class="btn" style="width:100%; font-size:0.9rem; margin-top: 5px;" data-show-text="Show Example Answer" data-hide-text="Hide Example Answer" onclick="toggleAnswer('img-ans-2', this)">Show Example Answer</button>
+                        <div id="img-ans-2" class="hidden-answer" style="text-align: left;">
+                            <em>Example: "His head hurts very badly. He should take a break from working and try to get some sleep."</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visual-card">
+                    <div class="svg-container">
+                        <svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M60 150 C 60 90, 140 90, 140 150" fill="#e9c46a"/>
+                          <circle cx="100" cy="70" r="30" fill="#F5CBA7"/>
+                          <circle cx="110" cy="65" r="3" fill="#333"/>
+                          <path d="M115 75 C 115 80, 125 80, 125 75" fill="#333"/>
+                          <rect x="120" y="55" width="20" height="30" fill="#e8f4f8" rx="2"/>
+                          <rect x="122" y="65" width="16" height="18" fill="#5ab0c6"/>
+                          <circle cx="130" cy="75" r="10" fill="#F5CBA7"/>
+                          <path d="M150 30 L155 45 L170 50 L155 55 L150 70 L145 55 L130 50 L145 45 Z" fill="#e07a5f"/>
+                        </svg>
+                    </div>
+
+                    <div class="visual-card-content">
+                        <h4>3. What healthy habit is this?</h4>
+                        <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">Describe what he is doing and why.</p>
+
+                        <textarea placeholder="Type your description here..." style="width:100%; height:60px; margin-bottom:10px; padding:8px; border-radius:5px; border:1px solid #ccc; font-family:inherit;"></textarea>
+                        
+                        <div class="pattern">
+                            <strong>Clue:</strong> "He is [action] to stay [adjective]. Don't forget to..."
+                        </div>
+                        
+                        <button type="button" class="btn" style="width:100%; font-size:0.9rem; margin-top: 5px;" data-show-text="Show Example Answer" data-hide-text="Hide Example Answer" onclick="toggleAnswer('img-ans-3', this)">Show Example Answer</button>
+                        <div id="img-ans-3" class="hidden-answer" style="text-align: left;">
+                            <em>Example: "He is drinking water to hydrate his body. Don't forget to drink water to stay healthy!"</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function openTab(tabName, clickedBtn) {
+            let tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = "none";
+            }
+            
+            let tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).style.display = "block";
+            if (clickedBtn) {
+                clickedBtn.classList.add("active");
+            }
+        }
+
+        function checkInputs(ids) {
+            ids.forEach(id => {
+                let el = document.getElementById(id);
+                let res = document.getElementById('res-' + id);
+                if (!el || !res) return;
+
+                let answer = el.getAttribute('data-answer').toLowerCase();
+                let val = el.value.toLowerCase().trim();
+                
+                if (val === answer) {
+                    el.style.borderColor = "#4A7c59";
+                    res.innerHTML = "✔ Correct!";
+                    res.style.color = "#4A7c59";
+                } else {
+                    el.style.borderColor = "#e07a5f";
+                    res.innerHTML = "✘ Try again";
+                    res.style.color = "#e07a5f";
+                }
+            });
+        }
+
+        function checkEx1() { checkInputs(['fb1', 'fb2', 'fb3', 'fb4', 'fb5', 'fb6']); }
+        function checkEx3() { checkInputs(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7']); }
+
+        function checkEx2() {
+            let ids = ['m1', 'm2', 'm3'];
+            ids.forEach(id => {
+                let el = document.getElementById(id);
+                let res = document.getElementById('res-' + id);
+                if (!el || !res) return;
+
+                if (el.value === "correct") {
+                    el.style.borderColor = "#4A7c59";
+                    res.innerHTML = "✔ Correct!";
+                    res.style.color = "#4A7c59";
+                } else {
+                    el.style.borderColor = "#e07a5f";
+                    res.innerHTML = "✘ Try again";
+                    res.style.color = "#e07a5f";
+                }
+            });
+        }
+
+        function toggleAnswer(answerId, btnElement) {
+            let answerDiv = document.getElementById(answerId);
+            if (!answerDiv) return;
+
+            let showText = btnElement.getAttribute('data-show-text') || "Show";
+            let hideText = btnElement.getAttribute('data-hide-text') || "Hide";
+
+            if (answerDiv.style.display === "block") {
+                answerDiv.style.display = "none";
+                btnElement.innerHTML = showText;
+            } else {
+                answerDiv.style.display = "block";
+                btnElement.innerHTML = hideText;
+            }
+        }
+    </script>
+</body>
+</html>
